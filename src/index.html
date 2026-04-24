@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="shortcut icon" href="logo_game.ico" type="image/x-icon" />
-    <title>Snake Game</title>
+    <title>贪吃蛇游戏</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
@@ -13,91 +13,102 @@
       <div class="scores">
       <h1 id="score"></h1>
       <h1 id="best-score"></h1>
-      <h3 class="option info">Press Escape (esc) to pause.</h3>
+      <h3 class="option info" data-i18n="pauseHint">按 Escape (esc) 暂停游戏</h3>
       </div>
       <canvas id="board" width="600" height="600"></canvas>
     </div>
     <div id="overlay" class="visible">
       <div class="overlay__container">
-        <h1 id="overlay__head">Snake Game</h1>
+        <h1 id="overlay__head" data-i18n="title">贪吃蛇游戏</h1>
         <div class="overlayGrid">
-          <div>Leaderboard:</div>
+          <div data-i18n="leaderboard">排行榜</div>
           <div id="leader__score">0</div>
-          <div class="option">Theme:</div>
+          <div class="option" data-i18n="language">语言</div>
+          <div><select id="language">
+            <option value="zh" selected>中文</option>
+            <option value="en">English</option>
+          </select></div>
+          <div class="option" data-i18n="theme">主题</div>
           <div><select id="theme"></select></div>
-          <div class="option">Difficulty:</div>
+          <div class="option" data-i18n="difficulty">难度</div>
           <div><select id="difficulty"></select></div>
-          <div class="option">Sounds:</div>
+          <div class="option" data-i18n="borderMode">边界模式</div>
+          <div><select id="borderMode">
+            <option value="die" selected data-i18n="dieOnBorder">碰边失败</option>
+            <option value="wrap" data-i18n="wrapAround">穿墙模式</option>
+          </select></div>
+          <div class="option" data-i18n="boardSize">画布大小</div>
+          <div class="boardSizeWrapper">
+            <input type="number" id="boardWidth" min="5" max="30" value="30" />
+            <span>×</span>
+            <input type="number" id="boardHeight" min="5" max="30" value="30" />
+          </div>
+          <div class="option" data-i18n="sounds">音效</div>
           <div class="soundToggleWrapper">
             <input type="checkbox" id="audio" />
             <label for="audio"></label>
           </div>
         </div>
-        <button id="toggleButton">Start Game</button>
-        <button id="ObjectiveButton">Objective</button>
-        <button id="ControlButton">Controls</button>
+        <button id="toggleButton" data-i18n="startGame">开始游戏</button>
+        <button id="ObjectiveButton" data-i18n="objective">游戏目标</button>
+        <button id="ControlButton" data-i18n="controls">操作说明</button>
       </div>
       <div id="overlay_control" class="visible_control">
         <div class="overlay__container">
-          <h1 id="overlay__head">Controls</h1>
+          <h1 id="overlay__head" data-i18n="controls">操作说明</h1>
           <div class="overlayGrid_">
             <ul>
               <li>
-                <p>
-                  Press <button type="button" class="Btn">&uarr;</button> Key on
-                  keyboard to move Snake Up.
+                <p data-i18n="controlUp">
+                  按 <button type="button" class="Btn">&uarr;</button> 键让蛇向上移动
                 </p>
               </li>
               <li>
-                <p>
-                  Press <button type="button" class="Btn">&darr;</button> Key on
-                  keyboard to move Snake Down.
+                <p data-i18n="controlDown">
+                  按 <button type="button" class="Btn">&darr;</button> 键让蛇向下移动
                 </p>
               </li>
               <li>
-                <p>
-                  Press <button type="button" class="Btn">&rarr;</button> Key on
-                  keyboard to move Snake Right.
+                <p data-i18n="controlRight">
+                  按 <button type="button" class="Btn">&rarr;</button> 键让蛇向右移动
                 </p>
               </li>
               <li>
-                <p>
-                  Press <button type="button" class="Btn">&larr;</button> Key on
-                  keyboard to move Snake Left.
+                <p data-i18n="controlLeft">
+                  按 <button type="button" class="Btn">&larr;</button> 键让蛇向左移动
                 </p>
               </li>
               <li>
-                <p>
-                  Press
+                <p data-i18n="controlPause">
+                  按
                   <button type="button" style="width: 25px; height: 20px">
                     esc
                   </button>
-                  Key on keyboard to Pause the Game and return to Main Menu.
+                  键暂停游戏并返回主菜单
                 </p>
               </li>
             </ul>
           </div>
-          <button id="MainButton1">Let's Begin</button>
+          <button id="MainButton1" data-i18n="letsBegin">开始游戏</button>
         </div>
       </div>
       <div id="overlay_objective" class="visible_objective">
         <div class="overlay__container">
-          <h1 id="overlay__head">Ojective of The Snake Game</h1>
+          <h1 id="overlay__head" data-i18n="objectiveTitle">贪吃蛇游戏目标</h1>
           <div class="overlayGrid_">
             <ul>
-              <li>Feed the Hungry Snake by moving it across the field.</li>
-              <li>
-                Snake will pass the boundary and will enter from opposite side.
-              </li>
-              <li>You will lose the Game if the Snake eat itself.</li>
+              <li data-i18n="obj1">移动蛇在场地中吃食物</li>
+              <li data-i18n="obj2">蛇可以穿过边界从另一侧出来</li>
+              <li data-i18n="obj3">如果蛇碰到自己就会输掉游戏</li>
+              <li data-i18n="obj4">碰边模式下，蛇碰到边界也会输掉游戏</li>
             </ul>
           </div>
-          <button id="MainButton2">Let's Begin</button>
+          <button id="MainButton2" data-i18n="letsBegin">开始游戏</button>
         </div>
       </div>
     </div>
     <div class="modal">
-      <h1 class="modal-text">Game Over! Press any key to start a new game.</h1>
+      <h1 class="modal-text" data-i18n="gameOver">游戏结束！按任意键开始新游戏</h1>
     </div>
   </body>
   <script type="module" src="./scripts/index.js"></script>
