@@ -129,6 +129,33 @@
   display: flex;
 }
 
+.boardSizeWrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.boardSizeWrapper input[type="number"] {
+  width: 50px;
+  padding: 5px;
+  border: 2px solid gray;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.boardSizeWrapper input[type="number"]:focus {
+  outline: none;
+  border-color: royalblue;
+  box-shadow: 0 0 5px rgba(65, 105, 225, 0.5);
+}
+
+.boardSizeWrapper span {
+  font-weight: bold;
+  color: #333;
+}
+
 .option > select {
   background-color: aquamarine;
   border: 1px solid black;
