@@ -317,6 +317,8 @@ export class BetterBoard {
     this.modal.style.display = "none";
     this.snake = new Snake(this.rows, this.cols);
     this.snake.setBorderMode(this.config.borderMode);
+    // 重新生成食物，确保位置在新的网格范围内
+    this.food.randomFood(this.cols, this.rows);
     this.score = 0;
     this.updateScoreDisplay();
     this.update();
